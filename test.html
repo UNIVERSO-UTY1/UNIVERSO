@@ -113,9 +113,13 @@ dialog.sheetb{border:0;border-radius:24px 24px 0 0;width:100%;max-width:480px;ma
 .det h3{margin-top:8px}.hl{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.hl>*{flex:none;width:84px}.hl>button{height:100px;background:#dff2e3;border-radius:14px;font-weight:700}.hl img{width:84px;height:84px;object-fit:cover;border-radius:14px}
 #gcall{position:fixed;inset:0;z-index:25;background:linear-gradient(#0b5d40,#041c10);color:#fff;text-align:center;padding:24px 10px;overflow:auto}#gcall[hidden]{display:none}#gvids{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:90px}#gvids video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0006;border-radius:14px}.gbar{position:fixed;left:0;right:0;bottom:24px;display:flex;gap:8px;justify-content:center}
 .dark dialog.sheetb,.dark .tool4 button{background:#0f2a1d;color:#e7f5ec}
+.srow{display:flex;gap:12px;overflow-x:auto;padding:8px 0}.srow button{flex:none;width:68px;font-size:12px;overflow:hidden;white-space:nowrap}.sring{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;border:3px solid #25d366}.sring.old{border-color:#8aa596}
+#story{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#02060f;color:#fff}#story[open]{display:flex;flex-direction:column}.bars{display:flex;gap:4px;padding:8px}.bars i{flex:1;height:3px;background:#fff4}.bars .done{background:#fff}.bars .now{background:linear-gradient(#fff,#fff) no-repeat #fff4;animation:bar 6s linear forwards}@keyframes bar{from{background-size:0 100%}to{background-size:100% 100%}}.sh{display:flex;gap:8px;align-items:center;padding:0 10px}.sh button{margin-left:auto;font-size:24px}.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:22px;padding:10px}.sbody img,.sbody video{max-width:100%;max-height:75%}.sf{display:flex;justify-content:center;gap:14px;padding:12px;font-size:20px;flex-wrap:wrap}
+#pv img,#pv video{max-width:100%;max-height:40vh;display:block;margin:auto;border-radius:14px}
+.dark,.dark.cx{background:radial-gradient(circle at 85% 0,#1457b855,#0000 40%),radial-gradient(circle at 10% 100%,#0fae6533,#0000 45%),#040b14!important;background-attachment:fixed!important;color:#eaf6ff}.dark header{background:rgba(6,16,30,.72)!important}.dark nav,.dark.cx nav{background:rgba(10,24,40,.82)!important}.dark .sheet,.dark .card,.dark .composer{background:rgba(20,44,60,.6)!important;border:1px solid #ffffff1a}.dark .row2 .them{background:rgba(255,255,255,.1)!important}.dark .row2 .me{background:linear-gradient(135deg,#0d8f57,#0a5c7a)!important;color:#fff}.dark .chat{background-color:transparent}
+.rx2{flex-wrap:wrap;gap:14px!important}#stv{width:100%;max-height:36vh;border-radius:14px;background:#000}#studio input[type=range]{width:100%}#studio progress{width:100%;-webkit-mask:none;height:10px}
+#editor{width:100%;max-width:480px;height:100%;max-height:var(--vh,100dvh);margin:auto;border:0;padding:16px;overflow:auto;background:#fff;color:#06461b}#editor .field{margin-top:10px}.stick{position:sticky;bottom:-16px;background:inherit;padding:10px 0;display:flex;gap:10px}.stick .main-btn{flex:1}.eprev img{max-width:100%;max-height:150px;border-radius:14px;margin:6px 6px 0 0}.dark #editor{background:#0f2a1d;color:#e7f5ec}
 </style>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#4caf50">
 </head>
 <body>
 <div id="toast" role="status" hidden style="position:fixed;top:8px;left:8px;right:8px;max-width:464px;margin:auto;z-index:9;background:#0b6b2a;color:#fff;padding:12px;border-radius:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></div>
@@ -137,6 +141,9 @@ dialog.sheetb{border:0;border-radius:24px 24px 0 0;width:100%;max-width:480px;ma
 <label class="f"><span>✉️</span><input id="femail" class="field" type="email" placeholder="Email Address"></label>
 <button class="main-btn" id="sendreset">Send Verification Link ➜</button><p style="margin-top:18px"><button data-show="login"><b>Back to Login</b></button></p></section>
 <div id="app" hidden>
+<dialog id="studio" class="sheetb" oncancel="event.preventDefault()"><h3>🎬 Video status</h3><video id="stv" controls playsinline></video><p id="srange"></p><label>Start<input type="range" id="sfrom" min="0" step="1"></label><label>End<input type="range" id="sto" min="1" step="1"></label><progress id="sprog" max="1" value="0"></progress><p id="sinfo"></p><button class="main-btn" id="sgo">Share</button> <button class="main-btn" id="scancel">Cancel</button></dialog>
+<dialog id="story"></dialog>
+<dialog id="preview" class="sheetb" oncancel="event.preventDefault()"><div id="pv"></div><textarea id="pcap" class="field" maxlength="1000" placeholder="Add a caption…"></textarea><p><label><input type="checkbox" id="phd" onchange="this.dispatchEvent(new Event('hd',{bubbles:true}))"> HD quality</label></p><button class="main-btn" id="prot">⟳ Rotate</button> <button class="main-btn" id="psend">Send ➤</button> <button class="main-btn" id="pcancel">Cancel</button></dialog>
 <dialog id="fdialog" class="sheetb"><h3 id="flabel"></h3><input id="fval" class="field" maxlength="300"><p>Who can see this?</p><select id="faud" class="field"></select><button class="main-btn" id="fsave">Save</button> <button class="main-btn" id="fcancel">Cancel</button></dialog>
 <dialog id="hdialog" class="sheetb"><h3>Add highlight</h3><input id="htitle" class="field" maxlength="40" placeholder="Title, e.g. My Travel"><input id="hfile" class="field" type="file" accept="image/*"><button class="main-btn" id="hsave">Save</button> <button class="main-btn" data-close="hdialog">Cancel</button></dialog>
 <dialog id="mmenu" class="sheetb"></dialog>
@@ -146,13 +153,13 @@ dialog.sheetb{border:0;border-radius:24px 24px 0 0;width:100%;max-width:480px;ma
 <div id="call" hidden style="position:fixed;inset:0;z-index:20;background:linear-gradient(#0b5d40,#041c10);color:#fff;text-align:center;padding:30px 16px;overflow:auto"><img id="clogo" alt="Universo" width="110" height="110" style="border-radius:26px"><h2 id="cname"></h2><p id="cstatus"></p><video id="rv" autoplay playsinline style="width:100%;max-height:45vh;border-radius:16px"></video><video id="lv" autoplay playsinline muted style="width:30%;border-radius:12px"></video><div><button id="cyes" class="main-btn">✅ Accept</button> <button id="cmute" class="main-btn">🎙 Mute</button> <button id="ccam" class="main-btn">📷 Camera</button> <button id="cend" class="main-btn" style="background:#c81e3a">✖ End</button></div></div>
 <dialog id="pdialog"><h3>Privacy settings</h3><p><label><input type="checkbox" id="sonline"> Show when I am online and last seen</label></p><p><label><input type="checkbox" id="sreads"> Read receipts</label></p><p>Who can start a new chat with me</p><select id="smsg" class="field"><option value="everyone">Everyone (as a request)</option><option value="none">Nobody</option></select><button class="main-btn" id="ssave">Save</button> <button class="main-btn" data-close="pdialog">Cancel</button></dialog>
 <dialog id="ginfo"><h3>Group info</h3><input id="iname" class="field" maxlength="50" placeholder="Group name"><textarea id="iabout" class="field" maxlength="200" placeholder="Description"></textarea><input id="ipin" class="field" maxlength="200" placeholder="Pinned announcement"><p><label><input type="checkbox" id="ionly"> Only admins can post</label></p><input id="iphoto" class="field" type="file" accept="image/*"><div id="imembers"></div><div id="iinvite"></div><div id="ilink"><button class="main-btn" id="icopy">🔗 Copy invite link</button> <button class="main-btn" id="ireset">♻ Reset link</button><p><label><input type="checkbox" id="ilist"> Show this group in Discover (anyone can join)</label></p></div><button class="main-btn" id="isave">Save</button> <button class="main-btn" id="ireport">Report group</button> <button class="main-btn" data-close="ginfo">Close</button></dialog>
-<dialog id="mdialog"><h3>Add Moment</h3><textarea id="mtext" class="field" maxlength="300"></textarea><input id="mphoto" class="field" type="file" accept="image/*"><button class="main-btn" id="msave">Share</button> <button class="main-btn" data-close="mdialog">Cancel</button></dialog>
+<dialog id="mdialog"><h3>Add Moment</h3><textarea id="mtext" class="field" maxlength="300"></textarea><input id="mphoto" class="field" type="file" accept="image/*,video/*"><p>Who can see it?</p><select id="maud" class="field"><option value="friends">Friends (people I chat with)</option><option value="all">Everyone on Universo</option></select><button class="main-btn" id="msave">Share</button> <button class="main-btn" data-close="mdialog">Cancel</button></dialog>
 <dialog id="cdialog"><h3>Time Capsule</h3><textarea id="ctext" class="field" maxlength="1000" placeholder="Your message for the future"></textarea><p>Photo, short video or voice file (optional)</p><input id="cfile" class="field" type="file" accept="image/*,video/*,audio/*"><p>Open on</p><input id="cdate" class="field" type="datetime-local"><button class="main-btn" id="csave">Seal</button> <button class="main-btn" data-close="cdialog">Cancel</button></dialog>
 <input id="attach" type="file" hidden><input id="gpick" type="file" accept="image/*" hidden>
 <dialog id="tdialog"><h3>🌐 Translate</h3><p id="toriginal" class="tr"></p><p>Translate to</p><select id="tlang" class="field"></select><p><small>The message text is sent to MyMemory, a free translation service.</small></p><button class="main-btn" id="tgo">Translate</button> <button class="main-btn" data-close="tdialog">Cancel</button></dialog>
 <dialog id="grouper"><h3>New group</h3><input id="gname" class="field" maxlength="50" placeholder="Group name"><p>Group photo (optional)</p><input id="gfile" class="field" type="file" accept="image/*"><div id="gpeople"></div><button class="main-btn" id="gcreate">Create</button> <button class="main-btn" id="gcancel">Cancel</button></dialog>
 <dialog id="killer"><h3>Delete account?</h3><p>Your profile, posts and messages will be removed. This cannot be undone.</p><input id="delpass" class="field" type="password" placeholder="Your password (not needed for Google)"><button class="main-btn" id="dodelete">Delete forever</button> <button class="main-btn" id="keepme">Cancel</button></dialog>
-<dialog id="editor"><h3>Edit profile</h3><input id="ename" class="field" maxlength="60" placeholder="Name"><textarea id="ebio" class="field" maxlength="160" rows="3" placeholder="About you"></textarea><input id="eloc" class="field" maxlength="60" placeholder="Location (optional)"><input id="eweb" class="field" maxlength="100" placeholder="Website, https://…"><p>Cover photo</p><input id="ecover" class="field" type="file" accept="image/*"><p><label><input type="checkbox" id="rcover"> Remove cover</label> <label><input type="checkbox" id="rphoto"> Remove profile photo</label></p><p>New profile photo</p><input id="ephoto" class="field" type="file" accept="image/*"><button class="main-btn" id="saveprofile">Save</button> <button class="main-btn" id="closeedit">Cancel</button></dialog>
+<dialog id="editor"><h3>Edit profile</h3><input id="ename" class="field" maxlength="60" placeholder="Name"><textarea id="ebio" class="field" maxlength="160" rows="3" placeholder="About you"></textarea><input id="eloc" class="field" maxlength="60" placeholder="Location (optional)"><input id="eweb" class="field" maxlength="100" placeholder="Website, https://…"><p>Cover photo</p><input id="ecover" class="field" type="file" accept="image/*"><p><label><input type="checkbox" id="rcover"> Remove cover</label> <label><input type="checkbox" id="rphoto"> Remove profile photo</label></p><p>New profile photo</p><input id="ephoto" class="field" type="file" accept="image/*"><div class="eprev"><img id="pcover" alt="" hidden><img id="pphoto" alt="" hidden></div><div class="stick"><button class="main-btn" id="saveprofile">Save changes</button><button class="main-btn" id="closeedit">Cancel</button></div></dialog>
 <header>
   <button id="back" aria-label="Back" hidden>←</button><button id="searchBtn" aria-label="Search">🔍</button>
   <h1><img id="logo" alt="" width="44" height="44" style="border-radius:11px;vertical-align:middle"> Universo</h1>
@@ -198,7 +205,7 @@ const PHONE='@universo-83ab3.firebaseapp.com';
 showAccounts();
 const okId=d=>/^[A-Za-z0-9_-]{1,64}$/.test(d.id),str=v=>typeof v==='string'?v:'',arr=v=>Array.isArray(v)?v:[];
 const cleanPosts=l=>l.filter(okId).map(p=>({id:p.id,uid:str(p.uid),author:str(p.author),text:str(p.text),image:str(p.image),likes:arr(p.likes).filter(x=>typeof x==='string'),comments:arr(p.comments).filter(c=>c&&typeof c==='object').map(c=>({uid:str(c.uid),name:str(c.name),text:str(c.text)}))}));
-const cleanMsgs=l=>l.filter(okId).map(m=>({id:m.id,uid:str(m.uid),name:str(m.name),text:str(m.text),reply:str(m.reply),replyId:str(m.replyId),replyName:str(m.replyName)}));
+const cleanMsgs=l=>l.filter(okId).map(m=>({id:m.id,uid:str(m.uid),name:str(m.name),text:str(m.text),reply:str(m.reply),replyId:str(m.replyId),replyName:str(m.replyName),re:Object.values(m.reactions||{}).filter(x=>typeof x==='string'&&x.length<=8),mine:m.reactions?.[me.uid],edited:!!m.edited,t:m.created?.seconds?m.created.seconds*1000:Date.now()}));
 let mine=[],extra=[],me=null,posts=[],messages=[],saved=[],tab='home',query='',stops=[];
 const MSG={'auth/invalid-credential':'Wrong login or password.','auth/email-already-in-use':'That account already exists. Log in instead.','auth/invalid-email':'Check the email address.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many tries. Wait a while.','auth/unauthorized-domain':'Google sign-in is not set up for this website yet.','auth/popup-blocked':'Allow pop-ups, then try again.','auth/popup-closed-by-user':'Google sign-in was closed. Open Universo in Chrome and try again.','permission-denied':'That action was not allowed.'};
 const fail=e=>toast('⚠️ '+(MSG[e.code]||e.message));
@@ -227,7 +234,7 @@ async function enter(user){
   setTimeout(()=>checkLink().catch(fail),1500);
   watchChats();
   watchBlocks();
-  watchInbox();watchDirectory();watchFollowing();watchNotes();watchGroups();watchCalls();watchDiscover();loadPrefs().then(beat).catch(fail);
+  watchInbox();watchDirectory();watchFollowing();watchNotes();watchStatus();watchGroups();watchCalls();watchDiscover();loadPrefs().then(beat).catch(fail);
 }
 
 const pic=v=>str(v).startsWith('data:image/jpeg;base64,')?v:'';
@@ -271,7 +278,7 @@ const ms=t=>t?.toMillis?.()??Date.now(),clock=t=>new Date(t).toLocaleTimeString(
 function openRoom(r){
   room=r;lastShown='';space='chat';board=[];chatQuery='';dms=[];reads={};seen=null;marked='';replyTo='';tab='dm';roomStops.forEach(f=>f());
   const c=F.doc(db,r.col,r.id);
-  typingAt=0;dl={};roomStops=[F.onSnapshot(F.collection(c,'delivered'),s=>{dl=Object.fromEntries(s.docs.map(d=>[d.id,ms(d.data().at)]));render()},()=>{}),F.onSnapshot(F.collection(c,'typing'),s=>{typingAt=Math.max(0,...s.docs.filter(d=>d.id!==me.uid).map(d=>ms(d.data().at)));render();setTimeout(render,6500)},()=>{}),F.onSnapshot(F.query(F.collection(c,'messages'),F.orderBy('created','desc'),F.limit(50)),s=>{dms=s.docs.map(d=>{const m=d.data();return{id:d.id,replyId:str(m.replyId),replyName:str(m.replyName),edited:!!m.edited,...safeMedia(m),uid:str(m.uid),name:str(m.name),text:str(m.text),reply:str(m.reply),re:Object.values(m.reactions||{}).filter(x=>x==='❤️'||x==='👍'),mine:m.reactions?.[me.uid],at:ms(m.created),pending:d.metadata.hasPendingWrites}}).filter(m=>okId(m)).reverse();render()},fail),
+  typingAt=0;dl={};roomStops=[F.onSnapshot(F.collection(c,'delivered'),s=>{dl=Object.fromEntries(s.docs.map(d=>[d.id,ms(d.data().at)]));render()},()=>{}),F.onSnapshot(F.collection(c,'typing'),s=>{typingAt=Math.max(0,...s.docs.filter(d=>d.id!==me.uid).map(d=>ms(d.data().at)));render();setTimeout(render,6500)},()=>{}),F.onSnapshot(F.query(F.collection(c,'messages'),F.orderBy('created','desc'),F.limit(50)),s=>{dms=s.docs.map(d=>{const m=d.data();return{id:d.id,replyId:str(m.replyId),replyName:str(m.replyName),edited:!!m.edited,...safeMedia(m),uid:str(m.uid),name:str(m.name),text:str(m.text),reply:str(m.reply),re:Object.values(m.reactions||{}).filter(x=>typeof x==='string'&&x.length<=8),mine:m.reactions?.[me.uid],at:ms(m.created),pending:d.metadata.hasPendingWrites}}).filter(m=>okId(m)).reverse();render()},fail),
     F.onSnapshot(F.collection(c,'reads'),s=>{reads={};s.docs.forEach(d=>reads[d.id]=ms(d.data().at));render()},fail)];
   if(r.peer)roomStops.push(F.onSnapshot(F.doc(db,'presence',r.peer.id),d=>{seen=d.data()?ms(d.data().at):null;render()},()=>{}));
   stops.push(...roomStops);
@@ -311,14 +318,14 @@ async function record(){
 document.addEventListener('input',e=>{if(e.target.id!=='dm'||!room||Date.now()-typed<3000)return;typed=Date.now();F.setDoc(F.doc(db,room.col,room.id,'typing',me.uid),{at:F.serverTimestamp()}).catch(()=>{})});
 async function preview(m,last){if(dms.at(-1)?.id===m.id)await F.updateDoc(F.doc(db,room.col,room.id),{last,updated:F.serverTimestamp(),by:me.uid})}
 $('#gpick').onchange=async e=>{const f=e.target.files[0],r=room;e.target.value='';if(!f||!r||r.peer)return;try{await F.updateDoc(F.doc(db,'groups',r.id),{photo:await shrink(f,200)})}catch(err){fail(err)}};
+for(const[i,p]of[['ephoto','pphoto'],['ecover','pcover']])$('#'+i).addEventListener('change',e=>{const f=e.target.files[0],m=$('#'+p);m.hidden=!f;if(f)m.src=URL.createObjectURL(f)});
 $('#attach').onchange=async e=>{
   const f=e.target.files[0],r=room;e.target.value='';if(!f||!r)return;
-  try{
-    if(f.type.startsWith('image/'))return await sendMedia(r,'image',await shrink(f,800));
-    if(f.type.startsWith('video/')){if(f.size>500000)return uiAlert('Videos must be under 500 KB, which is only a few seconds.');return await sendMedia(r,'video',await asData(f))}
-    if(!/\.(pdf|docx?|xlsx?|pptx?|txt)$/i.test(f.name))return uiAlert('Send a photo, PDF, Word, Excel, PowerPoint or text file.');
-    if(f.size>500000)return uiAlert('Documents must be under 500 KB.');
-    await sendMedia(r,'file',await asData(new Blob([f],{type:'application/octet-stream'})),f.name);
+  try{const kind=f.type.startsWith('image/')?'image':f.type.startsWith('video/')?'video':'file';
+    if(kind==='file'&&!/\.(pdf|docx?|xlsx?|pptx?|txt)$/i.test(f.name))return uiAlert('Send a photo, video, PDF, Word, Excel, PowerPoint or text file.');
+    if(kind!=='image'&&f.size>500000)return uiAlert('Videos and documents must be under 500 KB.');
+    draft={file:f,room:r,kind,rot:0,data:kind==='image'?'':await asData(kind==='video'?f:new Blob([f],{type:'application/octet-stream'}))};
+    $('#pcap').value='';$('#phd').checked=false;if(kind==='image')await makeImage();else drawDraft();$('#preview').showModal();
   }catch(err){fail(err)}
 };
 async function send(r,text,reply='',extra={}){
@@ -406,7 +413,7 @@ const tr={};let trId='';
 const lang=()=>{try{return localStorage.getItem('lang')||'en'}catch{return'en'}};
 const trCard=m=>{const t=tr[m.id];return t?`<div class="tr"><small>🌐 ${esc(LANGS[t.to])}</small><p>${esc(t.text)}</p><a href="https://translate.google.com/?sl=auto&tl=${esc(t.to)}&text=${encodeURIComponent(m.text)}" target="_blank" rel="noopener">Check in Google Translate</a> <button data-untr="${esc(m.id)}">✕</button></div>`:''};
 async function translate(){
-  const m=dms.find(x=>x.id===trId),to=$('#tlang').value;if(!m)return;
+  const m=dms.find(x=>x.id===trId)||messages.find(x=>x.id===trId),to=$('#tlang').value;if(!m)return;
   let q=m.text;while(new TextEncoder().encode(q).length>500)q=q.slice(0,-10);
   const d=await(await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair=Autodetect|'+to)).json(),out=str(d.responseData?.translatedText);
   if(Number(d.responseStatus)!==200||!out||out.startsWith('MYMEMORY WARNING'))return uiAlert('Translation is not available for this message. It may already be in that language, or today’s free limit is used up.');
@@ -417,7 +424,7 @@ const groupPic=g=>g?`${g.photo?face(g,64):'<span class="ini" style="width:64px;h
 let chatq='',lastView='',ready=false,netTimer;
 function toast(text){const el=$('#toast');el.dataset.key='';el.textContent=text;el.hidden=false;clearTimeout(netTimer);netTimer=setTimeout(()=>el.hidden=true,5000)}
 const theme=d=>{document.body.classList.toggle('dark',d);try{localStorage.setItem('dark',d?'1':'')}catch{}};
-try{theme(!!localStorage.getItem('dark'))}catch{}
+try{theme(localStorage.getItem('dark')!=='')}catch{theme(true)}
 const net=()=>{$('#net').hidden=navigator.onLine};addEventListener('online',net);addEventListener('offline',net);net();
 const filterChats=()=>document.querySelectorAll('.sheet .cr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(chatq)?'':'none');
 document.addEventListener('input',e=>{if(e.target.id==='chatq'){chatq=e.target.value.toLowerCase();filterChats()}});
@@ -611,10 +618,10 @@ async function saveField(){const v=$('#fval').value.trim(),a=$('#faud').value,w=
 // message menu
 function openMenu(id){const m=dms.find(x=>x.id===id);if(!m)return;const own=m.uid===me.uid,mod=!room.peer&&canMod(groups.find(x=>x.id===room.id));
   const b=(a,n)=>`<button data-do="${a}" data-m="${esc(id)}">${n}</button>`;
-  $('#mmenu').innerHTML=`<div class="rx2">${b('❤️','❤️')}${b('👍','👍')}</div>${b('reply','↩ Reply')}${b('forward','⤴ Forward')}${m.text?b('🌐','🌐 Translate'):''}${b('⭐','⭐ Save')}${room.peer?'':b('📌','📌 Memory Wall')}${own?b('✏️','✏️ Edit'):''}${b('hide','🙈 Delete for me')}${own||mod?b('🗑','🗑 Delete for everyone'):''}<button id="mclose">Cancel</button>`;$('#mmenu').showModal()}
-document.addEventListener('contextmenu',e=>{const el=e.target.closest('.msg[data-sel]');if(el&&!el.dataset.sel.startsWith('pub:')){e.preventDefault();openMenu(el.dataset.sel)}});
+  $('#mmenu').innerHTML=`<div class="rx2">${REACT.map(e=>b(e,e)).join('')}${b('➕','➕')}</div>${b('reply','↩ Reply')}${b('forward','⤴ Forward')}${m.text?b('🌐','🌐 Translate'):''}${b('⭐','⭐ Save')}${room.peer?'':b('📌','📌 Memory Wall')}${own&&Date.now()-m.at<9e5?b('✏️','✏️ Edit'):''}${b('hide','🙈 Delete for me')}${(own&&Date.now()-m.at<1728e5)||mod?b('🗑','🗑 Delete for everyone'):''}<button id="mclose">Cancel</button>`;$('#mmenu').showModal()}
+document.addEventListener('contextmenu',e=>{const el=e.target.closest('.msg[data-sel]');if(el){e.preventDefault();el.dataset.sel.startsWith('pub:')?pubMenu(el.dataset.sel):openMenu(el.dataset.sel)}});
 const toolbar=()=>{const g=room.peer?null:groups.find(x=>x.id===room.id),t=(id,i,n)=>`<button id="${id}"><span>${i}</span>${n}</button>`;
-  return `<div class="tool4">${t('pin','📌',inbox[room.id]?.pinned?'Unpin':'Pin')}${t('mute','🔔',muted().includes(room.id)?'Unmute':'Mute')}${t('findmsg','🔎',chatQuery?'Clear':'Search')}${g?t('ginfoopen','ℹ️','Info')+t('gaudio','📞','Audio call')+t('gvideo','🎥','Video call')+t('leave','🚪','Leave'):''}</div>`};
+  return `<div class="tool4">${t('pin','📌',inbox[room.id]?.pinned?'Unpin':'Pin')}${t('mute','🔔',muted().includes(room.id)?'Unmute':'Mute')}${t('findmsg','🔎',chatQuery?'Clear':'Search')}${!g&&!chats.find(c=>c.p.id===room.peer?.id)?.pending?t('vcall','📞','Audio')+t('vidcall','🎥','Video')+t('cinfo','👤','Profile'):''}${g?t('ginfoopen','ℹ️','Info')+t('gaudio','📞','Audio call')+t('gvideo','🎥','Video call')+t('leave','🚪','Leave'):''}</div>`};
 // group calls (up to 4 people)
 let gc=null;
 async function gjoin(gid,video){if(gc||call)return;const stream=await navigator.mediaDevices.getUserMedia({audio:true,video});
@@ -635,6 +642,76 @@ async function gjoin(gid,video){if(gc||call)return;const stream=await navigator.
   }catch(e){await gleave();fail(e)}}
 function addVideo(id,stream,muted){let v=document.getElementById('gv-'+id);if(!v){v=document.createElement('video');v.id='gv-'+id;v.autoplay=v.playsInline=true;v.muted=!!muted;$('#gvids').append(v)}v.srcObject=stream}
 async function gleave(){const c=gc;if(!c)return;gc=null;clearInterval(c.timer);c.off.forEach(f=>f());Object.values(c.pcs).forEach(p=>p.close());c.stream.getTracks().forEach(t=>t.stop());$('#gcall').hidden=true;$('#gvids').innerHTML='';await F.deleteDoc(F.doc(db,'groups',c.gid,'callers',me.uid)).catch(()=>{})}
+// status
+let statuses=[],story=null,sTimer;
+const seenS=id=>!!inbox['s_'+id]?.read,friends=()=>chats.filter(c=>!c.pending&&!blocked.has(c.p.id)).map(c=>c.p.id);
+function watchStatus(){stops.push(F.onSnapshot(F.query(F.collection(db,'moments'),F.where('audience','array-contains-any',['all',me.uid])),q=>{
+  const all=q.docs.map(d=>{const v=d.data({serverTimestamps:'estimate'});return{id:d.id,uid:str(v.uid),name:str(v.name),text:str(v.text),image:pic(v.image),video:str(v.video).startsWith('data:video/')?v.video:'',parts:Number(v.parts)||0,t:v.created?ms(v.created):Date.now()}}).filter(okId);
+  all.filter(x=>x.uid===me.uid&&Date.now()-x.t>864e5).forEach(x=>delStatus(x).catch(()=>{}));
+  statuses=all.filter(x=>Date.now()-x.t<864e5&&!blocked.has(x.uid)).sort((a,b)=>a.t-b.t);render()},fail))}
+function statusRow(){const ids=[...new Set(statuses.map(x=>x.uid))].filter(u=>u!==me.uid),mine=statuses.some(x=>x.uid===me.uid);
+  const ring=(u,label)=>{const l=statuses.filter(x=>x.uid===u);return `<button data-story="${esc(u)}"><span class="sring ${l.every(x=>seenS(x.id))?'old':''}">${av(u,52)}</span>${esc(label)}</button>`};
+  return `<div class="srow"><button data-newst="1"><span class="sring old" style="font-size:28px">＋</span>Add status</button>${mine?ring(me.uid,'My status'):''}${ids.map(u=>ring(u,statuses.find(x=>x.uid===u).name.split(' ')[0])).join('')}</div>`}
+const statusPage=()=>'<div class="box"><h3>Status</h3>'+statusRow()+(statuses.length?'':'<div class="empty">⭕<b>No status updates yet</b></div>')+'</div>';
+function openStory(uid){story={uid,list:statuses.filter(x=>x.uid===uid),i:0};if(!story.list.length)return;$('#story').showModal();showStory()}
+async function showStory(){clearTimeout(sTimer);const s=story,x=s?.list[s.i];if(!x)return $('#story').close();const own=x.uid===me.uid,ref=F.doc(db,'moments',x.id,'views',me.uid);
+  $('#story').innerHTML=`<div class="bars">${s.list.map((_,i)=>`<i class="${i<s.i?'done':i===s.i?'now':''}"></i>`).join('')}</div><div class="sh">${av(x.uid,38)} <b>${esc(x.name)}</b> <small>${clock(x.t)}</small><button data-s="close">✕</button></div>
+  <div class="sbody">${x.image?`<img src="${esc(x.image)}" alt="">`:''}${x.video?`<video src="${esc(x.video)}" autoplay playsinline controls></video>`:''}${x.parts?'<video class="chv" autoplay playsinline controls></video>':''}<p>${esc(x.text)}</p></div>
+  <div class="sf">${own?`<button data-s="viewers">👁 Viewers</button><button data-s="del">🗑 Delete</button>`:`${['❤️','😂','👍','🔥'].map(e=>`<button data-s="react" data-e="${e}">${e}</button>`).join('')}<button data-s="reply">↩ Reply</button>`}<button data-s="prev">‹</button><button data-s="next">›</button></div>`;
+  if(!own){inbox['s_'+x.id]={read:Date.now()};setBox('s_'+x.id,{read:F.serverTimestamp()});F.setDoc(ref,{name:myName(),at:F.serverTimestamp()},{merge:true}).catch(()=>{})}
+  if(x.parts)loadVideo(x).catch(fail);if(!x.video&&!x.parts)sTimer=setTimeout(()=>{if(story===s){s.i++;showStory()}},6000)}
+$('#story').addEventListener('close',()=>{clearTimeout(sTimer);story=null;render()});
+$('#story').addEventListener('click',async e=>{e.stopPropagation();const b=e.target.closest('button'),s=story;if(!b||!s)return;const x=s.list[s.i],a=b.dataset.s;
+  try{if(a==='close')$('#story').close();else if(a==='next'||a==='prev'){s.i=Math.max(0,s.i+(a==='next'?1:-1));showStory()}
+  else if(a==='react'){await F.setDoc(F.doc(db,'moments',x.id,'views',me.uid),{name:myName(),at:F.serverTimestamp(),reaction:b.dataset.e},{merge:true});b.textContent='✓'}
+  else{clearTimeout(sTimer);
+    if(a==='viewers'){const v=await F.getDocs(F.collection(db,'moments',x.id,'views'));await uiAlert(v.docs.map(d=>str(d.data().name)+' '+str(d.data().reaction)).join('\n')||'No views yet.')}
+    else if(a==='del'){if(await uiConfirm('Delete this status?')){await delStatus(x);$('#story').close()}}
+    else if(a==='reply'){const t=(await uiPrompt('Reply to '+x.name)||'').trim().slice(0,900);if(t){const p=await peerOf(x.uid);await send({col:'conversations',id:cid(x.uid),peer:p},'↪ Status: '+t);toast('Reply sent.')}}}}catch(err){fail(err)}});
+// preview before sending
+document.addEventListener('hd',()=>draft&&makeImage());
+let draft=null;
+async function drawDraft(){const d=draft;$('#pv').innerHTML=d.kind==='image'?`<img src="${esc(d.data)}" alt="">`:d.kind==='video'?`<video src="${esc(d.data)}" controls playsinline></video>`:`<p>📄 ${esc(d.file.name)}</p>`;$('#prot').hidden=$('#phd').parentElement.hidden=d.kind!=='image'}
+async function makeImage(){const d=draft,img=await createImageBitmap(d.file),k=Math.min(1,($('#phd').checked?1280:800)/Math.max(img.width,img.height)),w=img.width*k,h=img.height*k,c=document.createElement('canvas'),side=d.rot%180;
+  c.width=side?h:w;c.height=side?w:h;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(d.rot*Math.PI/180);g.drawImage(img,-w/2,-h/2,w,h);d.data=c.toDataURL('image/jpeg',.7);drawDraft()}
+const REACT=['👍','❤️','😂','😮','😢','🙏'];
+const firstEmoji=t=>[...new Intl.Segmenter().segment((t||'').trim())][0]?.segment.slice(0,8)||'';
+// public chat actions
+function pubMenu(id){const m=messages.find(x=>'pub:'+x.id===id);if(!m)return;const own=m.uid===me.uid,b=(a,n)=>`<button data-pdo="${a}" data-m="${esc(m.id)}">${n}</button>`;
+  $('#mmenu').innerHTML=`<div class="rx2">${REACT.map(e=>b(e,e)).join('')}${b('more','➕')}</div>${b('reply','↩ Reply')}${b('forward','⤴ Forward')}${b('tr','🌐 Translate')}${b('save','⭐ Save')}${own&&Date.now()-m.t<9e5?b('edit','✏️ Edit'):''}${b('hide','🙈 Delete for me')}${own?b('del','🗑 Delete for everyone'):''}<button id="mclose">Cancel</button>`;$('#mmenu').showModal()}
+async function pubDo(a,id){const m=messages.find(x=>x.id===id);$('#mmenu').close();if(!m)return;const ref=F.doc(db,'messages',id),key='reactions.'+me.uid;
+  if(a==='reply')return swiped('pub:'+id);
+  if(a==='hide'){if(await uiConfirm('Remove this message from your view only?'))await setBox('h_'+id,{muted:true})}
+  else if(a==='del'){if(await uiConfirm('Delete this message for everyone?'))await F.deleteDoc(ref)}
+  else if(a==='edit'){const t=(await uiPrompt('Edit message',m.text)||'').trim().slice(0,1000);if(t&&t!==m.text)await F.updateDoc(ref,{text:t,edited:true})}
+  else if(a==='save'){await F.setDoc(F.doc(db,'users',me.uid,'saved',id),{text:m.text.slice(0,1000),from:m.name.slice(0,60)});toast('⭐ Saved')}
+  else if(a==='tr'){trId=id;$('#toriginal').textContent=m.text;$('#tlang').innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#tlang').value=lang();$('#tdialog').showModal()}
+  else if(a==='forward'){const to=[...chats.filter(c=>!c.pending).map(c=>({col:'conversations',id:cid(c.p.id),title:c.p.name,peer:c.p})),...groups.map(g=>({col:'groups',id:g.id,title:g.name}))];
+    const n=await uiPrompt('Forward to which number?\n'+to.map((x,i)=>(i+1)+'. '+x.title).join('\n'));if(to[n-1]){await send(to[n-1],m.text);toast('Forwarded')}}
+  else{const e=a==='more'?firstEmoji(await uiPrompt('Type one emoji')):a;if(e)await F.updateDoc(ref,{[key]:m.mine===e?F.deleteField():e})}}
+// video status: trim, compress, chunked upload
+let job=null;const PART=700000;
+async function delStatus(x){for(let i=0;i<(x.parts||0);i++)await F.deleteDoc(F.doc(db,'moments',x.id,'chunks',String(i))).catch(()=>{});await F.deleteDoc(F.doc(db,'moments',x.id))}
+function openStudio(file,text,audience){const v=$('#stv');v.src=URL.createObjectURL(file);job={file,text,audience};$('#sgo').textContent='Share';$('#sinfo').textContent='Choose up to 30 seconds.';$('#sprog').value=0;
+  v.onloadedmetadata=()=>{const d=Math.floor(v.duration)||30;$('#sfrom').max=$('#sto').max=d;$('#sfrom').value=0;$('#sto').value=Math.min(30,d);range()};$('#studio').showModal()}
+function range(e){let a=+$('#sfrom').value,b=+$('#sto').value;if(b<=a)b=a+1;if(b-a>30)e?.target.id==='sto'?a=b-30:b=a+30;$('#sfrom').value=a;$('#sto').value=b;$('#srange').textContent=a+'s to '+b+'s';if(e){$('#stv').currentTime=e.target.id==='sto'?b:a;if(job){job.data=null;job.ref=null}}}
+$('#sfrom').oninput=$('#sto').oninput=range;
+async function compress(j,a,b){const v=document.createElement('video');v.src=URL.createObjectURL(j.file);v.playsInline=true;
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('This phone cannot read that video.'))});
+  const k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k&~1;c.height=v.videoHeight*k&~1;const g=c.getContext('2d'),out=c.captureStream(24),ac=new AudioContext(),dst=ac.createMediaStreamDestination();
+  ac.createMediaElementSource(v).connect(dst);dst.stream.getAudioTracks().forEach(t=>out.addTrack(t));await ac.resume();
+  v.currentTime=a;await new Promise(ok=>v.onseeked=ok);const parts=[],r=new MediaRecorder(out,{mimeType:MediaRecorder.isTypeSupported('video/webm')?'video/webm':'video/mp4',videoBitsPerSecond:600000,audioBitsPerSecond:32000});
+  r.ondataavailable=e=>parts.push(e.data);const done=new Promise(ok=>r.onstop=ok);r.start();await v.play();
+  await new Promise(ok=>{const t=setInterval(()=>{g.drawImage(v,0,0,c.width,c.height);$('#sprog').value=(v.currentTime-a)/(b-a)/2;if(job!==j||v.ended||v.currentTime>=b){clearInterval(t);ok()}},41)});
+  v.pause();r.stop();await done;ac.close();return job===j?asData(new Blob(parts,{type:r.mimeType})):null}
+async function shareVideo(){const j=job;if(!j||j.busy)return;j.busy=true;$('#sgo').disabled=true;
+  try{if(!j.data){$('#sinfo').textContent='Compressing… keep this screen open.';j.data=await compress(j,+$('#sfrom').value,+$('#sto').value)}
+    if(job!==j)return;if(j.data.length>PART*12)throw new Error('Still too large. Choose a shorter clip.');
+    const n=Math.ceil(j.data.length/PART);if(!j.ref){j.ref=F.doc(col('moments'));j.next=0}
+    for(;j.next<n;j.next++){$('#sinfo').textContent='Uploading '+(j.next+1)+' of '+n;await F.setDoc(F.doc(j.ref,'chunks',String(j.next)),{uid:me.uid,d:j.data.slice(j.next*PART,(j.next+1)*PART)});if(job!==j)return delStatus({id:j.ref.id,parts:j.next+1}).catch(()=>{});$('#sprog').value=.5+(j.next+1)/n/2}
+    await F.setDoc(j.ref,{uid:me.uid,name:myName(),text:j.text,image:'',video:'',parts:n,audience:j.audience,created:F.serverTimestamp()});job=null;$('#studio').close();toast('✅ Status shared')}
+  catch(e){$('#sinfo').textContent='⚠️ '+(e.message||e.code);$('#sgo').textContent='Retry'}finally{j.busy=false;$('#sgo').disabled=false}}
+async function loadVideo(x){let d='';for(let i=0;i<x.parts&&i<12;i++)d+=str((await F.getDoc(F.doc(db,'moments',x.id,'chunks',String(i)))).data()?.d);const v=$('#story .chv');if(v&&d.startsWith('data:video/')){v.src=d;v.play().catch(()=>{})}}
 function watchGroups(){for(const f of ['members','invited'])stops.push(F.onSnapshot(F.query(F.collection(db,'groups'),F.where(f,'array-contains',me.uid)),s=>{const l=s.docs.map(gmap).filter(okId).sort((a,b)=>b.t-a.t);if(f==='members'){groups=l;refresh();l.forEach(g=>alertNew(g.id,g.name,g.last,g.by,g.t))}else invites=l;render()},fail))}
 const local=k=>{try{return JSON.parse(localStorage.getItem(k+me.uid))}catch{return null}};
 const seenMap=()=>({...local('seen-'),...Object.fromEntries(Object.entries(inbox).filter(([,v])=>v.read).map(([k,v])=>[k,v.read]))});
@@ -652,7 +729,7 @@ function connectHead(){
   const friends=[...new Set([...list.filter(c=>!c.pending).map(c=>c.p.id),...groups.flatMap(g=>g.members)])].filter(id=>id!==me.uid&&okId({id})&&!blocked.has(id));
   const people=`<div class="stories"><button data-tab="search"><span class="ring add">+</span>Add</button>${friends.map(id=>`<button data-chat="${esc(id)}"><span class="wrap"><span class="ring">${av(id,52)}</span>${dot(id)}</span>${esc((peers[id]?.name||'…').split(' ')[0])}</button>`).join('')}</div>`;
   let body='';
-  if(connTab==='chats')body=(req.length?'<h3>Message requests</h3>'+req.map(chat).join('')+'<h3>Chats</h3>':'')+(list.filter(c=>!c.pending).map(chat).join('')||(ready?'<div class="empty">💬<b>No chats yet</b><p>Find someone and say hello.</p><button class="main-btn" data-tab="search">Find people</button></div>':'<div class="skel"></div><div class="skel"></div><div class="skel"></div>'));
+  if(connTab==='chats')body=statusRow()+(req.length?'<h3>Message requests</h3>'+req.map(chat).join('')+'<h3>Chats</h3>':'')+(list.filter(c=>!c.pending).map(chat).join('')||(ready?'<div class="empty">💬<b>No chats yet</b><p>Find someone and say hello.</p><button class="main-btn" data-tab="search">Find people</button></div>':'<div class="skel"></div><div class="skel"></div><div class="skel"></div>'));
   if(connTab==='calls')body=calls.filter(c=>!blocked.has(c.from)).map(callRow).join('')||'<p>No calls yet. Open a chat and tap 📞 or 🎥.</p>';
   if(connTab==='discover')body=social(notes.filter(n=>n.type==='follow').slice(0,5))+dirView()+discoverView();
   if(connTab==='groups')body=invites.map(g=>`<p>👥 <b>${esc(g.name)}</b> invited you <button class="main-btn" data-join="${esc(g.id)}">Join</button> <button data-decline="${esc(g.id)}">Decline</button></p>`).join('')+pinFirst(groups,g=>g.id).map(g=>row(`data-group="${esc(g.id)}"`,g.photo?face(g,48):'<span style="font-size:34px">👥</span>',g.name,g,g.id)).join('')+'<button class="main-btn" id="newgroup">New group</button>';
@@ -712,7 +789,7 @@ async function loadCapsules(){const l=await docs(F.query(col('capsules'),F.where
   capsules=await Promise.all(l.sort((a,b)=>ms(a.openAt)-ms(b.openAt)).map(async c=>{const open=c.from===me.uid||ms(c.openAt)<=Date.now();
     const body=open?await F.getDoc(F.doc(db,'capsules',c.id,'secret','body')).then(d=>d.data()||{}).catch(()=>({})):{};return{...c,body,open}}))}
 function extraView(){
-  if(tab==='moments')return '<div class="box"><h3>Moments (24 hours)</h3><button class="main-btn" id="addmoment">Add Moment</button></div>'+moments.filter(m=>!blocked.has(m.uid)).map(m=>item(esc(m.name),`<p>${esc(m.text)}</p>${str(m.image).startsWith('data:image/jpeg;base64,')?`<img src="${esc(m.image)}" alt="Moment">`:''}${m.uid===me.uid?del('moments',m.id):''}`)).join('');
+  if(tab==='moments')return statusPage();
   if(tab==='channels')return '<div class="box"><h3>Channels</h3><button class="main-btn" id="addchannel">New channel</button>'+channels.filter(c=>!blocked.has(c.owner)).map(c=>`<button class="field" data-channel="${esc(c.id)}">📢 ${esc(c.name)}</button>`).join('')+'</div>';
   if(tab==='channel')return channelView();
   return '<div class="box"><h3>⏳ Time Capsules</h3><p>To send one, open a person\'s profile.</p></div>'+capsules.filter(c=>!blocked.has(c.from)).map(c=>item(c.from===me.uid?'You sent':'From '+esc(c.fromName),`<p>Opens ${when(c.openAt)}</p><p>${c.open?player2(c.body)+esc(str(c.body.text)):'🔒 Locked'}</p>`)).join('');
@@ -767,7 +844,7 @@ function render(){
   const v=$('#view');
   if(tab==='home')v.innerHTML=feed(posts.filter(p=>(p.text+p.author).toLowerCase().includes(query)));
   if(tab==='saved')v.innerHTML=feed([...posts,...extra.filter(x=>!posts.some(p=>p.id===x.id))].filter(p=>saved.includes(p.id)))+starList();
-  if(tab==='connect'){v.innerHTML=`<div class="box">${connectHead()}<div class="pub" ${connTab==='public'?'':'hidden'}>${publicView()}<div ${pubTab==='room'?'':'hidden'}><h3>Universo group chat</h3><div class="msgs pm">${messages.filter(m=>!blocked.has(m.uid)).map(m=>`<div class="row2">${m.uid===me.uid?'':av(m.uid)}<div class="msg ${m.uid===me.uid?'me':'them'}" data-sel="pub:${esc(m.id)}"><b>${esc(m.name)}</b><br>${m.reply?`<div class="quote" data-jump="${esc(m.replyId)}"><b>${esc(m.replyName)}</b><br>${esc(m.reply)}</div>`:''}${esc(m.text)}</div>${m.uid===me.uid?av(m.uid):''}</div>`).join('')}</div><div class="composer">${pubReply?`<div class="quote" style="flex:1 1 100%"><button id="nopub" style="float:right">✕</button><b>${esc(pubReply.replyName)}</b><br>${esc(pubReply.reply)}</div>`:''}<input id="msg" maxlength="1000" class="field" placeholder="Type a message"><button class="main-btn" id="send">Send</button></div></div></div></div>`;
+  if(tab==='connect'){v.innerHTML=`<div class="box">${connectHead()}<div class="pub" ${connTab==='public'?'':'hidden'}>${publicView()}<div ${pubTab==='room'?'':'hidden'}><h3>Universo group chat</h3><div class="msgs pm">${messages.filter(m=>!blocked.has(m.uid)&&!inbox['h_'+m.id]?.muted).map(m=>`<div class="row2">${m.uid===me.uid?'':av(m.uid)}<div class="msg ${m.uid===me.uid?'me':'them'}" data-sel="pub:${esc(m.id)}"><b>${esc(m.name)}</b><br>${m.reply?`<div class="quote" data-jump="${esc(m.replyId)}"><b>${esc(m.replyName)}</b><br>${esc(m.reply)}</div>`:''}${esc(m.text)}${trCard(m)}${m.edited?' <small>edited</small>':''}${m.re.length?`<br><span class="rx">${m.re.join('')}</span>`:''}</div>${m.uid===me.uid?av(m.uid):''}</div>`).join('')}</div><div class="composer">${pubReply?`<div class="quote" style="flex:1 1 100%"><button id="nopub" style="float:right">✕</button><b>${esc(pubReply.replyName)}</b><br>${esc(pubReply.reply)}</div>`:''}<input id="msg" maxlength="1000" class="field" placeholder="Type a message"><button class="main-btn" id="send">Send</button></div></div></div></div>`;
     $('#msg').value=typed; if(focused)$('#msg').focus()}
   if(tab==='profile')v.innerHTML=profileCard(self||{name:myName(),username:'',bio:'',photo:''})+`<small>Only you see: ${esc(me.email.endsWith(PHONE)?'+'+me.email.replace(PHONE,''):me.email)}</small><br><button class="main-btn" id="edit">Edit profile</button> <button class="main-btn" id="logout">Log out</button><h3>Privacy &amp; safety</h3>${[...blocked].map(id=>`<p>${esc(peers[id]?.name||'User')} <button data-unblock="${esc(id)}"><b>Unblock</b></button></p>`).join('')||'<p>You have not blocked anyone.</p>'}<button class="main-btn" id="mycapsules">⏳ Time Capsules</button><br><button class="main-btn" id="privacy">Privacy settings</button><br><button id="askdelete" style="color:#b00020">Delete my account</button></div>`+feed(mine);
   if(tab==='user'&&viewing)v.innerHTML=profileCard(viewing)+'<button class="main-btn" id="message">Message</button> <button class="main-btn" id="capsule">⏳</button> <button class="main-btn" id="block">'+(blocked.has(viewing.id)?'Unblock':'Block')+'</button> <button class="main-btn" id="reportuser">Report</button></div>'+feed(theirs);
@@ -809,15 +886,23 @@ document.addEventListener('click',async e=>{
     else if(b.id==='sendreset'){const e=$('#femail').value.trim();if(!e.includes('@'))return uiAlert('Enter your email address.');await A.sendPasswordResetEmail(auth,e);uiAlert('If that email has an account, a reset link is on its way. Check Spam too.')}
     else if(b.dataset.menu)return openMenu(b.dataset.menu);
     else if(b.id==='mclose')return $('#mmenu').close();
-    else if(b.dataset.sel){if(!e.target.closest('a,video,img')&&!b.dataset.sel.startsWith('pub:'))openMenu(b.dataset.sel);return}
+    else if(b.dataset.sel){if(!e.target.closest('a,video,img'))b.dataset.sel.startsWith('pub:')?pubMenu(b.dataset.sel):openMenu(b.dataset.sel);return}
     else if(b.dataset.tab){if(b.dataset.seg)connTab=b.dataset.seg;$('#toast').hidden=true;if(rec){rec.cancel=true;rec.stop()}player?.pause();tab=b.dataset.tab;query='';scrollTo(0,0);if(tab==='saved')await loadSaved();if(tab==='dm'&&space==='board')await loadBoard();if(space==='wall'&&room)wall=await loadSub('wall');if(space==='missions'&&room)missions=await loadSub('missions')}
     else if('create' in b.dataset)return $('#composer').showModal();
     else if(b.dataset.soon==='Moments'){await loadMoments();tab='moments'}
     else if(b.dataset.soon==='Communities'){tab='connect';connTab='discover'}
     else if(b.dataset.close)return $('#'+b.dataset.close).close();
     else if(b.id==='addmoment')return $('#mdialog').showModal();
-    else if(b.id==='msave'){const text=$('#mtext').value.trim(),f=$('#mphoto').files[0];if(!text&&!f)return;
-      await F.addDoc(col('moments'),{uid:me.uid,name:myName(),text,image:f?await shrink(f):'',created:F.serverTimestamp()});$('#mtext').value=$('#mphoto').value='';$('#mdialog').close();await loadMoments()}
+    else if(b.id==='msave'){const text=$('#mtext').value.trim(),f=$('#mphoto').files[0];if(!text&&!f)return;const vid=f?.type.startsWith('video/');
+      if(vid){$('#mdialog').close();const au=$('#maud').value==='all'?['all',me.uid]:[me.uid,...friends()];$('#mtext').value=$('#mphoto').value='';return openStudio(f,text,au)}b.disabled=true;b.textContent='Sharing…';
+      try{await F.addDoc(col('moments'),{uid:me.uid,name:myName(),text,image:f&&!vid?await shrink(f,900):'',video:vid?await asData(f):'',audience:$('#maud').value==='all'?['all',me.uid]:[me.uid,...friends()],created:F.serverTimestamp()});$('#mtext').value=$('#mphoto').value='';$('#mdialog').close();toast('✅ Status shared')}finally{b.disabled=false;b.textContent='Share'}}
+    else if(b.dataset.newst)return $('#mdialog').showModal();
+    else if(b.dataset.story)return openStory(b.dataset.story);
+    else if(b.id==='cinfo')await openUser(room.peer.id);
+    else if(b.id==='prot'){draft.rot=(draft.rot+90)%360;await makeImage();return}
+    else if(b.id==='pcancel'){draft=null;return $('#preview').close()}
+    else if(b.id==='psend'){const d=draft;if(!d)return;draft=null;$('#preview').close();const cap=$('#pcap').value.trim();
+      if(d.data.length>700000)return uiAlert('That is too large to send.');toast('Sending…');await send(d.room,cap,'',{kind:d.kind,data:d.data,fname:d.file.name.slice(-100)});toast('✅ Sent')}
     else if(b.id==='addchannel'){const name=(await uiPrompt('Channel name')||'').trim().slice(0,50);if(!name)return;await F.addDoc(col('channels'),{name,owner:me.uid});await loadChannels()}
     else if(b.dataset.channel){channel=channels.find(c=>c.id===b.dataset.channel);await loadPosts();tab='channel'}
     else if(b.id==='addpost'){const text=(await uiPrompt('Your update')||'').trim().slice(0,1000);if(!text)return;await F.addDoc(col('channels',channel.id,'posts'),{text,created:F.serverTimestamp()});await F.updateDoc(F.doc(db,'channels',channel.id),{last:text.slice(0,100),updated:F.serverTimestamp()});await loadPosts()}
@@ -922,6 +1007,9 @@ document.addEventListener('click',async e=>{
     else if(b.id==='gend')await gleave();
     else if(b.id==='gmute'){const t=gc?.stream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;b.textContent=t.enabled?'🎙 Mute':'🔇 Unmute'}}
     else if(b.id==='gcam'){const t=gc?.stream.getVideoTracks()[0];if(t)t.enabled=!t.enabled}
+    else if(b.dataset.pdo)await pubDo(b.dataset.pdo,b.dataset.m);
+    else if(b.id==='sgo')return await shareVideo();
+    else if(b.id==='scancel'){const j=job;job=null;$('#stv').pause();if(j?.ref)delStatus({id:j.ref.id,parts:j.next+1}).catch(()=>{});return $('#studio').close()}
     else if(b.id==='clip')return $('#attach').click();
     else if(b.id==='mic')return await record();
     else if(b.dataset.play){const m=dms.find(m=>m.id===b.dataset.play);if(playing===m.id){player.paused?await player.play():player.pause()}
@@ -937,6 +1025,7 @@ document.addEventListener('click',async e=>{
       else if(a==='🌐'){if(!m.text)return;trId=m.id;$('#toriginal').textContent=m.text;$('#tlang').innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#tlang').value=lang();return $('#tdialog').showModal()}
       else if(a==='📌'){await F.setDoc(F.doc(db,room.col,room.id,'wall',m.id),{uid:me.uid,name:myName(),text:m.text,...safeMedia(m),created:F.serverTimestamp()});uiAlert('Added to the Memory Wall.')}
       else if(a==='⭐'){await F.setDoc(F.doc(db,'users',me.uid,'saved',m.id),{text:(m.text||'📎 Attachment').slice(0,1000),from:room.title.slice(0,60)});uiAlert('Saved.')}
+      else if(a==='➕'){const e=firstEmoji(await uiPrompt('Type one emoji'));if(e)await F.updateDoc(F.doc(db,room.col,room.id,'messages',m.id),{['reactions.'+me.uid]:e})}
       else await F.updateDoc(F.doc(db,room.col,room.id,'messages',m.id),{['reactions.'+me.uid]:m.mine===a?F.deleteField():a})}
     else if(b.id==='newgroup'){if(!chats.length)return uiAlert('Start a private chat with someone first.');
       $('#gpeople').innerHTML=chats.filter(c=>!blocked.has(c.p.id)&&!c.pending).map(c=>`<p><label><input type="checkbox" value="${esc(c.p.id)}"> ${esc(c.p.name)}</label></p>`).join('');return $('#grouper').showModal()}
@@ -969,6 +1058,7 @@ document.addEventListener('click',async e=>{
   finally{if(b.id==='publish')b.disabled=false}
 });
 </script>
+<<<<<<< HEAD
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -977,5 +1067,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script src="./universo-shortcuts.js"></script>
+=======
+>>>>>>> 385491271d68dd4cdecb84d056864f442e0aafb3
 </body>
 </html>
