@@ -1,7 +1,7 @@
-const CACHE_NAME = "universo-1798856071";
+const CACHE_NAME = "universo-1798857067";
 const ASSETS = [
   "./",
-  "./index.html",
+  "./test.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
@@ -42,6 +42,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() => caches.match(req).then((cached) => cached || caches.match("./test.html")))
   );
 });
